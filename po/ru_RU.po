@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ScummVM 1.8.0svn\n"
 "Report-Msgid-Bugs-To: scummvm-devel@lists.scummvm.org\n"
-"POT-Creation-Date: 2026-03-23 00:14+0000\n"
-"PO-Revision-Date: 2026-03-23 00:14+0000\n"
+"POT-Creation-Date: 2026-03-27 15:04+0000\n"
+"PO-Revision-Date: 2026-03-23 23:21+0000\n"
 "Last-Translator: Eugene Sandulenko <sev@scummvm.org>\n"
 "Language-Team: Russian <https://translations.scummvm.org/projects/scummvm/"
 "scummvm/ru/>\n"
@@ -116,7 +116,7 @@ msgstr "Вверх"
 #: gui/saveload-dialog.cpp:456 gui/saveload-dialog.cpp:540
 #: gui/saveload-dialog.cpp:839 gui/saveload-dialog.cpp:1243
 #: gui/shaderbrowser-dialog.cpp:80 gui/themebrowser.cpp:54
-#: gui/unknown-game-dialog.cpp:53 base/main.cpp:597
+#: gui/unknown-game-dialog.cpp:53 base/main.cpp:604
 #: dists/android.strings.xml.cpp:46 engines/engine.cpp:808
 #: engines/engine.cpp:833 backends/dialogs/gtk/gtk-dialogs.cpp:65
 #: backends/events/default/default-events.cpp:193
@@ -327,8 +327,8 @@ msgstr "Сейчас работает другое хранилище. Вы хо
 #: gui/cloudconnectionwizard.cpp:530 gui/downloaddialog.cpp:118
 #: gui/downloaddialog.cpp:152 gui/filebrowser-dialog.cpp:135
 #: gui/fluidsynth-dialog.cpp:210 gui/launcher.cpp:428 gui/launcher.cpp:457
-#: gui/launcher.cpp:530 gui/launcher.cpp:1913 gui/options.cpp:3485
-#: gui/options.cpp:3859 base/main.cpp:597
+#: gui/launcher.cpp:530 gui/launcher.cpp:1921 gui/options.cpp:3485
+#: gui/options.cpp:3859 base/main.cpp:604
 #: backends/events/default/default-events.cpp:193 engines/buried/buried.cpp:598
 #: engines/chamber/metaengine.cpp:91 engines/director/events.cpp:122
 #: engines/director/lingo/xlibs/j/jitdraw3.cpp:139
@@ -346,7 +346,7 @@ msgstr "Да"
 #: gui/cloudconnectionwizard.cpp:530 gui/downloaddialog.cpp:118
 #: gui/downloaddialog.cpp:153 gui/filebrowser-dialog.cpp:135
 #: gui/fluidsynth-dialog.cpp:210 gui/launcher.cpp:428 gui/launcher.cpp:457
-#: gui/launcher.cpp:530 gui/launcher.cpp:1914 gui/options.cpp:3485
+#: gui/launcher.cpp:530 gui/launcher.cpp:1922 gui/options.cpp:3485
 #: gui/options.cpp:3859 engines/buried/buried.cpp:598
 #: engines/chamber/metaengine.cpp:97 engines/director/events.cpp:122
 #: engines/director/lingo/xlibs/j/jitdraw3.cpp:139
@@ -375,7 +375,7 @@ msgstr "Содержимое кода JSON имеет неверный форм�
 #: gui/fluidsynth-dialog.cpp:154 gui/massadd.cpp:90 gui/message.cpp:156
 #: gui/message.cpp:160 gui/message.cpp:231 gui/message.cpp:270
 #: gui/message.cpp:274 gui/options.cpp:2418 gui/predictivedialog.cpp:69
-#: gui/saveload-dialog.cpp:1244 base/main.cpp:664 base/main.cpp:689
+#: gui/saveload-dialog.cpp:1244 base/main.cpp:671 base/main.cpp:696
 #: dists/android.strings.xml.cpp:33 backends/platform/wii/options.cpp:46
 #: engines/buried/buried.cpp:622 engines/buried/saveload.cpp:83
 #: engines/director/lingo/xlibs/j/jitdraw3.cpp:123
@@ -1062,7 +1062,7 @@ msgstr "Вверх"
 #: gui/gui-manager.cpp:180 engines/metaengine.cpp:143
 #: engines/awe/metaengine.cpp:58 engines/bagel/metaengine.cpp:67
 #: engines/crab/input/input.cpp:101 engines/crab/input/input.cpp:151
-#: engines/dragons/metaengine.cpp:164 engines/freescape/movement.cpp:42
+#: engines/dragons/metaengine.cpp:164 engines/freescape/movement.cpp:44
 #: engines/got/metaengine.cpp:71 engines/griffon/metaengine.cpp:127
 #: engines/grim/grim.cpp:486 engines/grim/grim.cpp:568 engines/icb/icb.cpp:73
 #: engines/icb/icb.cpp:157 engines/scumm/metaengine.cpp:1007
@@ -1696,10 +1696,13 @@ msgstr "Все"
 msgid "Icons per row:"
 msgstr "Иконок в ряду:"
 
-#: gui/launcher.cpp:1841
-#, c-format
+#: gui/launcher.cpp:1852
+#, fuzzy, c-format
+#| msgid ""
+#| "Do you really want to remove the following %d game configuration(s)?\n"
+#| "\n"
 msgid ""
-"Do you really want to remove the following %d game configuration(s)?\n"
+"Do you really want to remove the following %d game configurations?\n"
 "\n"
 msgstr ""
 "Вы действительно хотите удалить %d настроек для игр?\n"
@@ -3050,12 +3053,12 @@ msgstr "Играть"
 msgid "Saves"
 msgstr "Сохранения"
 
-#: base/main.cpp:597
+#: base/main.cpp:604
 msgid "Bad config file format. overwrite?"
 msgstr "Неверный формат файла конфигурации. Переписать его?"
 
 #. I18N: <Add a new folder> must match the translation done in backends/fs/android/android-saf-fs.h
-#: base/main.cpp:646
+#: base/main.cpp:653
 msgid ""
 "In this new version of ScummVM for Android, significant changes were made to "
 "the file access system to allow support for modern versions of the Android "
@@ -3099,12 +3102,12 @@ msgstr ""
 "Повторите шаги 1 и 6 для каждой игры."
 
 #. I18N: A button caption to dismiss a message and read it later
-#: base/main.cpp:666 base/main.cpp:691
+#: base/main.cpp:673 base/main.cpp:698
 msgid "Read Later"
 msgstr "Читать позже"
 
 #. I18N: <Add a new folder> must match the translation done in backends/fs/android/android-saf-fs.h
-#: base/main.cpp:673
+#: base/main.cpp:680
 msgid ""
 "In this new version of ScummVM for Android, significant changes were made to "
 "the file access system to allow support for modern versions of the Android "
@@ -3142,7 +3145,7 @@ msgstr ""
 "\"Выбрать\".\n"
 "Повторите шаги 1 и 6 для каждой игры."
 
-#: base/main.cpp:837 base/main.cpp:886
+#: base/main.cpp:844 base/main.cpp:893
 msgid "Error running game:"
 msgstr "Ошибка запуска игры:"
 
@@ -4004,7 +4007,7 @@ msgstr "Меню игры"
 #. I18N: Skipping cutscene playback
 #: engines/metaengine.cpp:112 engines/access/metaengine.cpp:208
 #: engines/composer/metaengine.cpp:126 engines/drascula/metaengine.cpp:224
-#: engines/efh/metaengine.cpp:379 engines/freescape/movement.cpp:87
+#: engines/efh/metaengine.cpp:379 engines/freescape/movement.cpp:93
 #: engines/grim/grim.cpp:533 engines/grim/grim.cpp:633
 #: engines/illusions/metaengine.cpp:142 engines/made/metaengine.cpp:151
 #: engines/mohawk/myst.cpp:566 engines/mohawk/riven.cpp:847
@@ -6518,7 +6521,7 @@ msgid "Climb"
 msgstr "Карабкаться"
 
 #: engines/access/metaengine.cpp:337 engines/bbvs/metaengine.cpp:142
-#: engines/freescape/games/castle/castle.cpp:397
+#: engines/freescape/games/castle/castle.cpp:501
 #: engines/petka/metaengine.cpp:137 engines/scumm/help.cpp:225
 #: engines/tsage/metaengine.cpp:201
 msgid "Walk"
@@ -7264,7 +7267,7 @@ msgid "Whether textures should be linearly filtered"
 msgstr "Следует ли применять линейную фильтрацию к текстурам"
 
 #: engines/alcachofa/metaengine.cpp:98 engines/cine/metaengine.cpp:347
-#: engines/freescape/games/castle/castle.cpp:414
+#: engines/freescape/games/castle/castle.cpp:518
 msgid "Activate"
 msgstr "Активировать"
 
@@ -7394,8 +7397,6 @@ msgstr ""
 "случае были бы обойдены по умолчанию."
 
 #: engines/awe/metaengine.cpp:61
-#, fuzzy
-#| msgid "Select/Kick/Run"
 msgid "Select / Kick / Run"
 msgstr "Выбрать / Бить / Бежать"
 
@@ -7404,8 +7405,6 @@ msgid "Jump"
 msgstr "Прыжок"
 
 #: engines/awe/metaengine.cpp:63
-#, fuzzy
-#| msgid "Enter Level Code"
 msgid "Enter level code"
 msgstr "Ввести код уровня"
 
@@ -7425,7 +7424,7 @@ msgstr "Чит Глаз Солдата 714"
 #. I18N: ESC key
 #: engines/bagel/metaengine.cpp:59 engines/bagel/metaengine.cpp:65
 #: engines/bbvs/metaengine.cpp:111 engines/cruise/metaengine.cpp:223
-#: engines/freescape/movement.cpp:101 engines/got/metaengine.cpp:78
+#: engines/freescape/movement.cpp:107 engines/got/metaengine.cpp:78
 #: engines/hugo/metaengine.cpp:197 engines/lure/metaengine.cpp:209
 #: engines/mads/metaengine.cpp:292 engines/mm/mm1/metaengine.cpp:41
 #: engines/mm/mm1/metaengine.cpp:47 engines/saga/metaengine.cpp:328
@@ -7724,10 +7723,10 @@ msgstr "Переключить приватность для улик"
 #: engines/cge/metaengine.cpp:221 engines/cge2/metaengine.cpp:235
 #: engines/dgds/metaengine.cpp:75 engines/dm/metaengine.cpp:174
 #: engines/drascula/metaengine.cpp:285 engines/efh/metaengine.cpp:272
-#: engines/freescape/games/castle/castle.cpp:359
-#: engines/freescape/games/dark/dark.cpp:197
+#: engines/freescape/games/castle/castle.cpp:463
+#: engines/freescape/games/dark/dark.cpp:206
 #: engines/freescape/games/driller/driller.cpp:123
-#: engines/freescape/games/eclipse/eclipse.cpp:236
+#: engines/freescape/games/eclipse/eclipse.cpp:240
 #: engines/hopkins/metaengine.cpp:236 engines/hugo/metaengine.cpp:165
 #: engines/lure/metaengine.cpp:191 engines/made/metaengine.cpp:192
 #: engines/mads/metaengine.cpp:305 engines/mohawk/myst.cpp:583
@@ -7752,10 +7751,10 @@ msgstr "Сохранить игру"
 #: engines/cge/metaengine.cpp:227 engines/cge2/metaengine.cpp:241
 #: engines/dgds/metaengine.cpp:74 engines/drascula/metaengine.cpp:260
 #: engines/efh/metaengine.cpp:279 engines/efh/metaengine.cpp:613
-#: engines/freescape/games/castle/castle.cpp:364
-#: engines/freescape/games/dark/dark.cpp:202
+#: engines/freescape/games/castle/castle.cpp:468
+#: engines/freescape/games/dark/dark.cpp:211
 #: engines/freescape/games/driller/driller.cpp:128
-#: engines/freescape/games/eclipse/eclipse.cpp:241
+#: engines/freescape/games/eclipse/eclipse.cpp:245
 #: engines/hopkins/metaengine.cpp:242 engines/made/metaengine.cpp:198
 #: engines/mohawk/myst_stacks/menu.cpp:283
 #: engines/mohawk/riven_stacks/aspit.cpp:349 engines/pegasus/pegasus.cpp:2831
@@ -7802,10 +7801,10 @@ msgstr "База улик"
 #: engines/bladerunner/metaengine.cpp:375 engines/cruise/metaengine.cpp:229
 #: engines/darkseed/metaengine.cpp:60 engines/dragons/metaengine.cpp:223
 #: engines/efh/metaengine.cpp:373 engines/efh/metaengine.cpp:619
-#: engines/freescape/games/castle/castle.cpp:372
-#: engines/freescape/games/dark/dark.cpp:207
+#: engines/freescape/games/castle/castle.cpp:476
+#: engines/freescape/games/dark/dark.cpp:216
 #: engines/freescape/games/driller/driller.cpp:133
-#: engines/freescape/games/eclipse/eclipse.cpp:246
+#: engines/freescape/games/eclipse/eclipse.cpp:250
 #: engines/mads/metaengine.cpp:361 engines/phoenixvr/metaengine.cpp:80
 #: engines/saga/metaengine.cpp:437 engines/sherlock/metaengine.cpp:359
 #: engines/sherlock/metaengine.cpp:618 engines/sherlock/metaengine.cpp:852
@@ -8461,7 +8460,7 @@ msgstr "Переключить показ инвентаря воина 3"
 msgid "Toggle champion 4 inventory"
 msgstr "Переключить показ инвентаря воина 4"
 
-#: engines/dm/metaengine.cpp:216 engines/freescape/movement.cpp:49
+#: engines/dm/metaengine.cpp:216 engines/freescape/movement.cpp:53
 #: engines/hpl1/metaengine.cpp:78 engines/mm/mm1/metaengine.cpp:99
 msgid "Strafe left"
 msgstr "Стрейф влево"
@@ -8475,7 +8474,7 @@ msgstr "Стрейф влево"
 msgid "Move backwards"
 msgstr "Идти задом"
 
-#: engines/dm/metaengine.cpp:236 engines/freescape/movement.cpp:56
+#: engines/dm/metaengine.cpp:236 engines/freescape/movement.cpp:61
 #: engines/hpl1/metaengine.cpp:79 engines/mm/mm1/metaengine.cpp:100
 msgid "Strafe right"
 msgstr "Стрейф вправо"
@@ -8820,7 +8819,7 @@ msgstr "Защитить"
 
 #. I18N: Run is a movement type
 #. I18N: Action in In Cold Blood
-#: engines/efh/metaengine.cpp:530 engines/freescape/games/castle/castle.cpp:392
+#: engines/efh/metaengine.cpp:530 engines/freescape/games/castle/castle.cpp:496
 #: engines/grim/grim.cpp:501 engines/grim/grim.cpp:596
 #: engines/hpl1/metaengine.cpp:82 engines/icb/icb.cpp:131
 #: engines/icb/icb.cpp:197 engines/ultima/ultima8/metaengine.cpp:56
@@ -8989,117 +8988,132 @@ msgstr "Более плавное передвижение"
 msgid "Use smoother movements instead of discrete steps"
 msgstr "Использовать более плавное передвижение вместо дискретных шагов"
 
+#. I18N: Use modern FPS-style controls: WASD for movement, Shift to run
+#: engines/freescape/metaengine.cpp:153
+#, fuzzy
+#| msgid "Volume controls"
+msgid "WASD controls"
+msgstr "Управление громкостью"
+
+#: engines/freescape/metaengine.cpp:154
+msgid "Use WASD keys for movement and Shift to run"
+msgstr ""
+
 #. I18N: Combat command in Might & Magic 1
-#: engines/freescape/movement.cpp:63 engines/mm/mm1/metaengine.cpp:79
+#: engines/freescape/movement.cpp:69 engines/mm/mm1/metaengine.cpp:79
 msgid "Shoot"
 msgstr "Стрелять"
 
-#: engines/freescape/movement.cpp:72
+#: engines/freescape/movement.cpp:78
 msgid "Rotate up"
 msgstr "Повернуть вверх"
 
-#: engines/freescape/movement.cpp:77
+#: engines/freescape/movement.cpp:83
 msgid "Rotate down"
 msgstr "Повернуть вниз"
 
-#: engines/freescape/movement.cpp:82
+#: engines/freescape/movement.cpp:88
 msgid "Turn back"
 msgstr "Повернуть назад"
 
 #. I18N: Toggles between cursor lock modes, switching between free cursor movement and camera/head movement.
-#: engines/freescape/movement.cpp:95
+#: engines/freescape/movement.cpp:101
 msgid "Change mode"
 msgstr "Изменить режим"
 
-#: engines/freescape/movement.cpp:106
+#: engines/freescape/movement.cpp:112
 msgid "Info menu"
 msgstr "Инфо-меню"
 
-#: engines/freescape/games/castle/castle.cpp:349
+#: engines/freescape/games/castle/castle.cpp:453
 msgid "Select prince"
 msgstr "Выбрать принца"
 
-#: engines/freescape/games/castle/castle.cpp:354
+#: engines/freescape/games/castle/castle.cpp:458
 msgid "Select princess"
 msgstr "Выбрать принцессу"
 
-#: engines/freescape/games/castle/castle.cpp:377
-#: engines/freescape/games/dark/dark.cpp:217
+#: engines/freescape/games/castle/castle.cpp:481
+#: engines/freescape/games/dark/dark.cpp:226
 #: engines/freescape/games/driller/driller.cpp:141
-#: engines/freescape/games/eclipse/eclipse.cpp:254
+#: engines/freescape/games/eclipse/eclipse.cpp:258
 #: engines/hugo/metaengine.cpp:154
 msgid "Toggle sound"
 msgstr "Переключить звук"
 
-#: engines/freescape/games/castle/castle.cpp:382
-#: engines/freescape/games/dark/dark.cpp:223
+#: engines/freescape/games/castle/castle.cpp:486
+#: engines/freescape/games/dark/dark.cpp:232
 #: engines/freescape/games/driller/driller.cpp:147
-#: engines/freescape/games/eclipse/eclipse.cpp:259
+#: engines/freescape/games/eclipse/eclipse.cpp:263
 msgid "Rotate left"
 msgstr "Вращение влево"
 
-#: engines/freescape/games/castle/castle.cpp:387
-#: engines/freescape/games/dark/dark.cpp:228
+#: engines/freescape/games/castle/castle.cpp:491
+#: engines/freescape/games/dark/dark.cpp:237
 #: engines/freescape/games/driller/driller.cpp:152
-#: engines/freescape/games/eclipse/eclipse.cpp:264
+#: engines/freescape/games/eclipse/eclipse.cpp:268
 msgid "Rotate right"
 msgstr "Вращение вправо"
 
-#: engines/freescape/games/castle/castle.cpp:403
+#: engines/freescape/games/castle/castle.cpp:507
 msgid "Crawl"
 msgstr "Ползти"
 
-#: engines/freescape/games/castle/castle.cpp:409
-#: engines/freescape/games/eclipse/eclipse.cpp:293
+#: engines/freescape/games/castle/castle.cpp:513
+#: engines/freescape/games/eclipse/eclipse.cpp:306
 msgid "Face forward"
 msgstr "Лицом вперёд"
 
-#: engines/freescape/games/dark/dark.cpp:233
+#: engines/freescape/games/castle/castle.cpp:524
+msgid "Run (hold)"
+msgstr ""
+
+#: engines/freescape/games/dark/dark.cpp:242
 #: engines/freescape/games/driller/driller.cpp:186
 #: engines/ultima/ultima8/metaengine.cpp:97
 msgid "Roll left"
 msgstr "Перекат влево"
 
-#: engines/freescape/games/dark/dark.cpp:238
+#: engines/freescape/games/dark/dark.cpp:247
 #: engines/freescape/games/driller/driller.cpp:191
 #: engines/ultima/ultima8/metaengine.cpp:98
 msgid "Roll right"
 msgstr "Перекат вправо"
 
 #. I18N: Illustrates the angle at which you turn left or right.
-#: engines/freescape/games/dark/dark.cpp:244
+#: engines/freescape/games/dark/dark.cpp:253
 #: engines/freescape/games/driller/driller.cpp:158
 msgid "Increase turn angle"
 msgstr "Увеличить угол поворота"
 
-#: engines/freescape/games/dark/dark.cpp:249
+#: engines/freescape/games/dark/dark.cpp:258
 #: engines/freescape/games/driller/driller.cpp:163
 msgid "Decrease turn angle"
 msgstr "Уменьшить угол поворота"
 
 #. I18N: STEP SIZE: Measures the size of one movement in the direction you are facing (1-250 standard distance units (SDUs))
-#: engines/freescape/games/dark/dark.cpp:255
+#: engines/freescape/games/dark/dark.cpp:264
 #: engines/freescape/games/driller/driller.cpp:169
 msgid "Increase step size"
 msgstr "Увеличить размер шага"
 
 #. I18N: STEP SIZE: Measures the size of one movement in the direction you are facing (1-250 standard distance units (SDUs))
-#: engines/freescape/games/dark/dark.cpp:261
+#: engines/freescape/games/dark/dark.cpp:270
 #: engines/freescape/games/driller/driller.cpp:175
 msgid "Decrease step size"
 msgstr "Уменьшить размер шага"
 
-#: engines/freescape/games/dark/dark.cpp:266
+#: engines/freescape/games/dark/dark.cpp:275
 #: engines/freescape/games/driller/driller.cpp:180
 msgid "Rise / Fly up"
 msgstr "Подняться / Взлететь вверх"
 
-#: engines/freescape/games/dark/dark.cpp:272
+#: engines/freescape/games/dark/dark.cpp:281
 #: engines/freescape/games/driller/driller.cpp:196
 msgid "Lower / Fly down"
 msgstr "Снизиться / Лететь вниз"
 
-#: engines/freescape/games/dark/dark.cpp:278
+#: engines/freescape/games/dark/dark.cpp:287
 msgid "Enable / Disable jetpack"
 msgstr "Включить / Выключить реактивный ранец"
 
@@ -9114,28 +9128,32 @@ msgid "Collect drilling rig"
 msgstr "Подобрать установку бурения"
 
 #. I18N: Illustrates the angle at which you turn left or right.
-#: engines/freescape/games/eclipse/eclipse.cpp:270
+#: engines/freescape/games/eclipse/eclipse.cpp:274
 msgid "Change angle"
 msgstr "Изменить угол"
 
 #. I18N: STEP SIZE: Measures the size of one movement in the direction you are facing (1-250 standard distance units (SDUs))
-#: engines/freescape/games/eclipse/eclipse.cpp:276
+#: engines/freescape/games/eclipse/eclipse.cpp:280
 msgid "Change step size"
 msgstr "Изменить размер шага"
 
-#: engines/freescape/games/eclipse/eclipse.cpp:281
+#: engines/freescape/games/eclipse/eclipse.cpp:286
+msgid "Sprint (hold)"
+msgstr ""
+
+#: engines/freescape/games/eclipse/eclipse.cpp:294
 msgid "Toggle height"
 msgstr "Переключить высоту"
 
 #. I18N: Action of hero party in Might & Magic 1
-#: engines/freescape/games/eclipse/eclipse.cpp:287
+#: engines/freescape/games/eclipse/eclipse.cpp:300
 #: engines/kyra/engine/lol.cpp:516 engines/mm/mm1/metaengine.cpp:109
 #: engines/ultima/nuvie/metaengine.cpp:195
 #: engines/ultima/nuvie/metaengine.cpp:200
 msgid "Rest"
 msgstr "Отдохнуть"
 
-#: engines/freescape/games/eclipse/eclipse.cpp:298
+#: engines/freescape/games/eclipse/eclipse.cpp:311
 msgid "Toggle flashlight"
 msgstr "Переключить фонарик"
 
@@ -9602,7 +9620,7 @@ msgstr "Использовать интерфейс Windows"
 
 #: engines/hugo/metaengine.cpp:46
 msgid "Use mouse and toolbar from Windows version"
-msgstr ""
+msgstr "Использовать мышь и панель инструментов из версии для Windows"
 
 #: engines/hugo/metaengine.cpp:148
 msgid "User help"
@@ -9727,7 +9745,7 @@ msgstr "Раскладка клавиш вступления"
 
 #: engines/hypno/metaengine.cpp:134
 msgid "Primary shoot"
-msgstr ""
+msgstr "Основной выстрел"
 
 #: engines/hypno/metaengine.cpp:140
 msgid "Secondary shoot"
@@ -9763,22 +9781,22 @@ msgstr "Пропустить уровень (чит)"
 #: engines/hypno/metaengine.cpp:180 engines/hypno/metaengine.cpp:278
 #: engines/hypno/metaengine.cpp:329
 msgid "Kill player"
-msgstr ""
+msgstr "Убить игрока"
 
 #. I18N: (Game name: Soldier Boyz) the game has 3 difficulty levels: Chump, Punk and Badass. Chump is the easy mode.
 #: engines/hypno/metaengine.cpp:205
 msgid "Chump"
-msgstr ""
+msgstr "Чурбан"
 
 #. I18N: (Game name: Soldier Boyz) the game has 3 difficulty levels: Chump, Punk and Badass. Punk is the medium mode.
 #: engines/hypno/metaengine.cpp:212
 msgid "Punk"
-msgstr ""
+msgstr "Панк"
 
 #. I18N: (Game name: Soldier Boyz) the game has 3 difficulty levels: Chump, Punk and Badass. Badass is the hard mode.
 #: engines/hypno/metaengine.cpp:219
 msgid "Badass"
-msgstr ""
+msgstr "Крутышка"
 
 #. I18N: (Game name: Soldier Boyz) This makes the player restart from the last checkpoint.
 #: engines/hypno/metaengine.cpp:232
@@ -9792,7 +9810,7 @@ msgstr "Перезапустить территорию"
 
 #: engines/hypno/metaengine.cpp:245
 msgid "Begin new mission"
-msgstr ""
+msgstr "Начать новую миссию"
 
 #: engines/hypno/metaengine.cpp:313
 msgid "Pause keymappings"
@@ -9869,13 +9887,13 @@ msgstr ""
 msgid "Demo plays simple animations without using Westwood's Engine."
 msgstr "Демо проигрывает простые анимации без использования движка Westwood."
 
-#: engines/kyra/detection_tables.h:1434
+#: engines/kyra/detection_tables.h:1470
 msgid "You added the game incorrectly. Please add the root folder of the game."
 msgstr ""
 "Вы неправильно добавили игру. Добавьте, пожалуйста, корневую папку игры."
 
 #. I18N: The file in the game directory needs to be extracted
-#: engines/kyra/detection_tables.h:1450
+#: engines/kyra/detection_tables.h:1486
 msgid ""
 "You added the game incorrectly. The GAME.DAT file is an ISO image and you "
 "need to extract the game data files from it."
@@ -9965,24 +9983,31 @@ msgid ""
 "- Correct projectile weapon damage (per AD&D 2nd Edition rules)\n"
 "- Elves get +1 to hit with swords and bows (per official game manual)"
 msgstr ""
+"- Устраняет ошибки округления при увеличении HP\n"
+"- Исправляет урон от метательного оружия (согласно правилам AD&D 2-го "
+"издания)\n"
+"- Эльфы получают +1 к попаданию мечами и луками (согласно официальному "
+"руководству по игре)"
 
 #: engines/kyra/metaengine.cpp:175
 msgid "Fix Ileria and Beohram NPCs"
-msgstr ""
+msgstr "Исправить ошибки, связанные с NPC Илерией и Беохрамом"
 
 #: engines/kyra/metaengine.cpp:176
 msgid "Make Ileria a female and Beohram a paladin"
-msgstr ""
+msgstr "Сделать Илерию женщиной, а Беохрама — паладином"
 
 #: engines/kyra/metaengine.cpp:187
 msgid "Enhanced thrown weapon reload"
-msgstr ""
+msgstr "Улучшенная перезарядка метательного оружия"
 
 #: engines/kyra/metaengine.cpp:188
 msgid ""
 "Thrown weapons (daggers, darts, spears...) get replaced from belt and "
 "backpack inventory slots, with thrown weapons only"
 msgstr ""
+"Метательное оружие (кинжалы, дротики, копья...) заменяется в слотах "
+"инвентаря на поясе и рюкзаке только метательным оружием"
 
 #: engines/kyra/metaengine.cpp:279
 msgid "Lands of Lore support is not compiled in"
@@ -10224,11 +10249,11 @@ msgstr "Увеличить громкость звука"
 
 #: engines/lab/metaengine.cpp:185
 msgid "Lower the sound volume"
-msgstr ""
+msgstr "Убавить громкость звука"
 
 #: engines/lab/metaengine.cpp:216
 msgid "Interact with object with chosen action"
-msgstr ""
+msgstr "Взаимодействовать с объектом, используя выбранное действие"
 
 #: engines/lab/metaengine.cpp:221
 msgid "Take object"
@@ -10244,11 +10269,11 @@ msgstr "Открыть дверь или объект"
 
 #: engines/lab/metaengine.cpp:239
 msgid "Close door or object"
-msgstr ""
+msgstr "Закрыть дверь или предмет"
 
 #: engines/lab/metaengine.cpp:245
 msgid "Look at object close-up"
-msgstr ""
+msgstr "Рассмотреть объект крупным планом"
 
 #: engines/lab/metaengine.cpp:251
 msgid "Switch to inventory display"
@@ -10260,15 +10285,15 @@ msgstr "Переместить фокус на следующий объект"
 
 #: engines/lab/metaengine.cpp:292 engines/lab/metaengine.cpp:352
 msgid "Start dropping virtual bread crumbs"
-msgstr ""
+msgstr "Начать оставлять виртуальные хлебные крошки"
 
 #: engines/lab/metaengine.cpp:298 engines/lab/metaengine.cpp:359
 msgid "Follow virtual bread crumbs"
-msgstr ""
+msgstr "Следовать по виртуальным хлебным крошкам"
 
 #: engines/lab/metaengine.cpp:304 engines/lab/metaengine.cpp:366
 msgid "Run while following virtual bread crumbs"
-msgstr ""
+msgstr "Бежать по виртуальным хлебным крошкам"
 
 #: engines/lab/metaengine.cpp:311
 msgid "Switch to main display"
@@ -10292,7 +10317,7 @@ msgstr "Следующий элемент инвентаря"
 
 #: engines/lab/metaengine.cpp:373
 msgid "Exit map display"
-msgstr ""
+msgstr "Выйти из показа карты"
 
 #: engines/lab/metaengine.cpp:379
 msgid "Up one level"
@@ -10407,6 +10432,9 @@ msgid ""
 "original .exe file. Otherwise, it will use lower resolution cursors from the "
 "data files."
 msgstr ""
+"Если этот параметр выбран, игра будет использовать курсоры мыши Windows, "
+"входящие в состав исходного файла .exe. В противном случае будут "
+"использоваться курсоры с более низким разрешением из файлов данных."
 
 #: engines/made/metaengine.cpp:158
 msgid "Cursor up"
@@ -10780,12 +10808,14 @@ msgstr "Лучшие"
 
 #: engines/mohawk/dialogs.cpp:456
 msgid "Fix audio pops/clicks"
-msgstr ""
+msgstr "Устранить щелчки/треск в звуке"
 
 #: engines/mohawk/dialogs.cpp:457
 msgid ""
 "Reduces audible pops at the end of some sound effects (Non Myst/Riven only)."
 msgstr ""
+"Уменьшает слышимые щелчки в конце некоторых звуковых эффектов (только не для "
+"Myst/Riven)."
 
 #: engines/mohawk/metaengine.cpp:291
 msgid "Myst ME support not compiled in"
@@ -11217,7 +11247,7 @@ msgstr "Пропустить часть заставки"
 #. I18N: (Game name: The Neverhood) The game has multiple cutscenes, and this action skips the entire scene.
 #: engines/neverhood/metaengine.cpp:221
 msgid "Skip entire scene (works only in some scenes)"
-msgstr ""
+msgstr "Пропустить всю сцену (работает только в некоторых сценах)"
 
 #. I18N: (Game name: The Neverhood) This action confirms the selected save or entered new save name in the save file management menus.
 #: engines/neverhood/metaengine.cpp:228
@@ -11475,7 +11505,7 @@ msgstr "Подсветить области решений"
 
 #: engines/private/metaengine.cpp:51
 msgid "Highlight clickable areas in decision scenes."
-msgstr ""
+msgstr "Выделить области, на которые можно нажать в сценах принятия решений."
 
 #: engines/private/metaengine.cpp:136 engines/trecision/metaengine.cpp:137
 msgid "Skip video"
@@ -11488,6 +11518,8 @@ msgstr "Включить режим 16-битного цвета"
 #: engines/qdengine/dialogs.cpp:32
 msgid "Enable this if backend does not support 32bpp and/or to debug graphics"
 msgstr ""
+"Включите эту опцию, если бэкэнд не поддерживает 32-битную глубину цвета и/"
+"или для отладки графики"
 
 #: engines/queen/metaengine.cpp:41
 msgid "Alternative intro"
@@ -11508,6 +11540,8 @@ msgstr "Использовать более лёгкий для чтения ш�
 #: engines/queen/metaengine.cpp:186
 msgid "Move / Skip / Use default action with inventory item"
 msgstr ""
+"Двигаться / Пропустить / Использовать действие по умолчанию для элемента "
+"инвентаря"
 
 #: engines/queen/metaengine.cpp:198 engines/twp/metaengine.cpp:176
 msgid "Skip text"
@@ -12204,12 +12238,14 @@ msgstr ""
 
 #: engines/scumm/dialogs.cpp:1226
 msgid "Show wait cursor when paused"
-msgstr ""
+msgstr "Отображать курсор ожидания при паузе"
 
 #: engines/scumm/dialogs.cpp:1227
 msgid ""
 "When paused, show the animated wait cursor from the original Sega CD version."
 msgstr ""
+"При паузе отобразится анимированный курсор ожидания из оригинальной версии "
+"для Sega CD."
 
 #: engines/scumm/dialogs.cpp:1364
 msgid "Overture Timing:"
@@ -12848,6 +12884,10 @@ msgid ""
 "This fan-made translation is not supported, because it is known to contain\n"
 "corrupted resources that might make it crash or seriously misbehave."
 msgstr ""
+"Данный фанатский перевод не поддерживается, поскольку известно, что он "
+"содержит\n"
+"поврежденные ресурсы, которые могут привести к сбоям или серьезным проблемам "
+"в работе."
 
 #: engines/scumm/metaengine.cpp:404
 msgid ""
@@ -12991,6 +13031,8 @@ msgid ""
 "Disable the scripted part of the demo (dangerous!). This makes it "
 "interactive, but as this was never intended, expect frequent crashes!"
 msgstr ""
+"Отключить скриптовую часть демоверсии (опасно!). Это сделает её "
+"интерактивной, но, поскольку это никогда не планировалось, будут частые сбои!"
 
 #: engines/scumm/metaengine.cpp:848
 msgid "Use remastered audio"
@@ -13131,6 +13173,10 @@ msgid ""
 "Since the One-Stop Fun Shop series makes extensive use of TTF fonts,\n"
 "some of the graphics on screen will be missing."
 msgstr ""
+"Похоже, ваша версия ScummVM не поддерживает шрифты TrueType.\n"
+"\n"
+"Поскольку в серии One-Stop Fun Shop широко используются шрифты TTF,\n"
+"некоторые графические элементы на экране могут отсутствовать."
 
 #: engines/scumm/scumm.cpp:1836
 msgid ""
@@ -13418,7 +13464,7 @@ msgstr "Файлы"
 #. I18N: (Game name: The Lost Files of Sherlock Holmes: The Case of the Rose Tattoo) The game has a journal, this action is used to go back 10 pages in the journal
 #: engines/sherlock/metaengine.cpp:501 engines/sherlock/metaengine.cpp:910
 msgid "Go back 10 pages"
-msgstr ""
+msgstr "Вернуться на 10 страниц назад"
 
 #. I18N: (Game: The Lost Files of Sherlock Holmes: The Case of the Serrated Scalpel) The game has a journal, this action is used to go forward 10 pages in the journal
 #. I18N: (Game name: The Lost Files of Sherlock Holmes: The Case of the Rose Tattoo) The game has a journal, this action is used to go forward 10 pages in the journal
@@ -13474,7 +13520,7 @@ msgstr "Переключить голоса"
 #. I18N: (Game: The Lost Files of Sherlock Holmes: The Case of the Serrated Scalpel) The game has a fade animation when switching scenes, this action is used to change the fade mode to "Fade by pixel"
 #: engines/sherlock/metaengine.cpp:726
 msgid "Fade by pixel"
-msgstr ""
+msgstr "Плавное затухание по пикселям"
 
 #. I18N: (Game: The Lost Files of Sherlock Holmes: The Case of the Serrated Scalpel) The game has a fade animation when switching scenes, this action is used to change the fade mode to "Fade directly"
 #: engines/sherlock/metaengine.cpp:732
@@ -13541,11 +13587,11 @@ msgstr "Выйти / Закрыть окно"
 
 #: engines/sherlock/metaengine.cpp:882 engines/sherlock/metaengine.cpp:949
 msgid "Change selected option to the left"
-msgstr ""
+msgstr "Изменить выбранный параметр слева"
 
 #: engines/sherlock/metaengine.cpp:888 engines/sherlock/metaengine.cpp:955
 msgid "Change selected option to the right"
-msgstr ""
+msgstr "Изменить выбранный параметр справа"
 
 #: engines/sherlock/metaengine.cpp:972
 msgid "Skip darts minigame"
@@ -13597,6 +13643,8 @@ msgstr "Закрыть головоломку"
 #: engines/sherlock/metaengine.cpp:1177
 msgid "Exit inventory / Close verb menu / Cancel item use action"
 msgstr ""
+"Выйти из инвентаря / Закрыть меню действий / Отменить действие использования "
+"предмета"
 
 #: engines/sherlock/metaengine.cpp:1239
 msgid "Select next option"
@@ -13670,12 +13718,12 @@ msgstr "Загрузить автосохранение"
 #: engines/sludge/keymapper_tables.h:200 engines/sludge/keymapper_tables.h:435
 #: engines/sludge/keymapper_tables.h:552
 msgid "DEBUG: Show floor"
-msgstr ""
+msgstr "ОТЛАДКА: Показать пол"
 
 #: engines/sludge/keymapper_tables.h:205 engines/sludge/keymapper_tables.h:440
 #: engines/sludge/keymapper_tables.h:547
 msgid "DEBUG: Show boxes"
-msgstr ""
+msgstr "ОТЛАДКА: Показать рамки"
 
 #: engines/sludge/keymapper_tables.h:237
 msgid "Inventory / Examine"
@@ -13692,11 +13740,11 @@ msgstr "Пауза / Пропустить заставку"
 
 #: engines/sludge/keymapper_tables.h:328
 msgid "Smell"
-msgstr ""
+msgstr "Нюхать"
 
 #: engines/sludge/keymapper_tables.h:338
 msgid "Consume"
-msgstr ""
+msgstr "Съесть"
 
 #: engines/sludge/keymapper_tables.h:361
 msgid "Cast earth spell"
@@ -13933,15 +13981,15 @@ msgstr "Менеджер офиса"
 
 #: engines/supernova/metaengine.cpp:385
 msgid "Phone"
-msgstr ""
+msgstr "Звонить"
 
 #: engines/supernova/metaengine.cpp:391
 msgid "ProText"
-msgstr ""
+msgstr "ПроТекст"
 
 #: engines/supernova/metaengine.cpp:397
 msgid "Calculata"
-msgstr ""
+msgstr "Калькулятор"
 
 #: engines/sword1/animation.cpp:566 engines/sword2/animation.cpp:459
 msgid ""
@@ -14078,7 +14126,7 @@ msgstr ""
 
 #: engines/sword25/metaengine.cpp:130
 msgid "Reveal all interactive hotspots (hold the key)"
-msgstr ""
+msgstr "Отобразить все интерактивные зоны (удерживайте клавишу)"
 
 #: engines/teenagent/metaengine.cpp:201
 msgid "Move / Examine"
@@ -14146,7 +14194,7 @@ msgstr "Перейти в конец меню сохр / загр"
 
 #: engines/tinsel/tinsel.cpp:1059
 msgid "Discworld Noir needs ScummVM with TinyGL enabled"
-msgstr ""
+msgstr "Для работы игры Discworld Noir требуется ScummVM с TinyGL"
 
 #: engines/titanic/metaengine.cpp:173
 msgid "PET keymappings"
@@ -14198,7 +14246,7 @@ msgstr "Комнаты"
 
 #: engines/titanic/metaengine.cpp:259
 msgid "Real life"
-msgstr ""
+msgstr "Реальная жизнь"
 
 #: engines/titanic/metaengine.cpp:278
 msgid "Scroll to top"
@@ -14214,19 +14262,19 @@ msgstr "Перевод"
 
 #: engines/titanic/metaengine.cpp:307
 msgid "Toggle between Star Map and photo of your home"
-msgstr ""
+msgstr "Переключиться между картой звездного неба и фотографией вашего дома"
 
 #: engines/titanic/metaengine.cpp:350
 msgid "Stop moving"
-msgstr ""
+msgstr "Остановиться"
 
 #: engines/titanic/metaengine.cpp:356
 msgid "Lock coordinate"
-msgstr ""
+msgstr "Заблокировать координату"
 
 #: engines/titanic/metaengine.cpp:362
 msgid "Unlock coordinate"
-msgstr ""
+msgstr "Разблокировать координату"
 
 #: engines/titanic/metaengine.cpp:368
 msgid "View constellations"
@@ -14234,7 +14282,7 @@ msgstr "Смотреть созвездия"
 
 #: engines/titanic/metaengine.cpp:373
 msgid "View boundaries"
-msgstr ""
+msgstr "Просмотреть границы"
 
 #: engines/toltecs/metaengine.cpp:216
 msgid "Move / Select"
@@ -14309,7 +14357,7 @@ msgstr "Выключить переходы между сценами"
 
 #: engines/tot/metaengine.cpp:48
 msgid "Disable original transition effects between scenes"
-msgstr ""
+msgstr "Отключить оригинальные эффекты перехода между сценами"
 
 #: engines/tot/metaengine.cpp:58
 msgid "Original save/load dialog"
@@ -14748,6 +14796,8 @@ msgid ""
 "This game requires OpenGL Framebuffer Objects, which are not supported on "
 "your system"
 msgstr ""
+"Для этой игры требуются OpenGL Framebuffer Objects, которые не "
+"поддерживаются вашей системой"
 
 #: engines/ultima/metaengine.cpp:67
 msgid "Enable frame skipping"
@@ -14827,35 +14877,35 @@ msgstr "Не удалось найти корректный файл ultima.dat"
 
 #: engines/ultima/ultima0/metaengine.cpp:49
 msgid "Swing"
-msgstr ""
+msgstr "Ударить"
 
 #: engines/ultima/ultima0/metaengine.cpp:50
 msgid "Throw"
-msgstr ""
+msgstr "Бросить"
 
 #: engines/ultima/ultima0/metaengine.cpp:51
 msgid "Food"
-msgstr ""
+msgstr "Еда"
 
 #: engines/ultima/ultima0/metaengine.cpp:52
 msgid "Rapier"
-msgstr ""
+msgstr "Рапира"
 
 #: engines/ultima/ultima0/metaengine.cpp:53
 msgid "Axe"
-msgstr ""
+msgstr "Топор"
 
 #: engines/ultima/ultima0/metaengine.cpp:54
 msgid "Shield"
-msgstr ""
+msgstr "Щит"
 
 #: engines/ultima/ultima0/metaengine.cpp:55
 msgid "Bow & arrow"
-msgstr ""
+msgstr "Лук и стрела"
 
 #: engines/ultima/ultima0/metaengine.cpp:56
 msgid "Magic amulet"
-msgstr ""
+msgstr "Магический амулет"
 
 #: engines/ultima/ultima0/metaengine.cpp:57
 msgid "Amulet option 1"
@@ -14929,7 +14979,7 @@ msgstr "Клавиши Мира"
 #: engines/ultima/ultima0/metaengine.cpp:101
 #: engines/ultima/ultima0/metaengine.cpp:124
 msgid "Dungeon keys"
-msgstr ""
+msgstr "Ключи от подземелья"
 
 #: engines/ultima/ultima4/metaengine.cpp:43
 #: engines/ultima/ultima4/metaengine.cpp:133
@@ -14945,7 +14995,7 @@ msgstr "Доска"
 #: engines/ultima/ultima4/metaengine.cpp:52
 #: engines/ultima/ultima8/metaengine.cpp:107
 msgid "Descend"
-msgstr ""
+msgstr "Спуститься"
 
 #: engines/ultima/ultima4/metaengine.cpp:56
 msgid "Get chest"
@@ -14953,16 +15003,16 @@ msgstr "Взять сундук"
 
 #: engines/ultima/ultima4/metaengine.cpp:57
 msgid "Hole up & camp"
-msgstr ""
+msgstr "Окопаться на стоянку"
 
 #. I18N: Jimmy is used to open locked doors
 #: engines/ultima/ultima4/metaengine.cpp:59
 msgid "Jimmy"
-msgstr ""
+msgstr "Взломать"
 
 #: engines/ultima/ultima4/metaengine.cpp:60
 msgid "Ignite"
-msgstr ""
+msgstr "Поджечь"
 
 #: engines/ultima/ultima4/metaengine.cpp:61
 msgid "Locate position"
@@ -14970,7 +15020,7 @@ msgstr "Найти позицию"
 
 #: engines/ultima/ultima4/metaengine.cpp:62
 msgid "Mix reagents"
-msgstr ""
+msgstr "Смешать реактивы"
 
 #: engines/ultima/ultima4/metaengine.cpp:63
 msgid "New order"
@@ -14988,7 +15038,7 @@ msgstr "Пробраться"
 #. I18N: Peer is used to look through keyholes or other small openings
 #: engines/ultima/ultima4/metaengine.cpp:68
 msgid "Peer"
-msgstr ""
+msgstr "Заглянуть"
 
 #: engines/ultima/ultima4/metaengine.cpp:69
 msgid "Quit and save"
@@ -15004,11 +15054,11 @@ msgstr "Статистика"
 
 #: engines/ultima/ultima4/metaengine.cpp:75
 msgid "Wear armor"
-msgstr ""
+msgstr "Надеть броню"
 
 #: engines/ultima/ultima4/metaengine.cpp:76
 msgid "Yell"
-msgstr ""
+msgstr "Кричать"
 
 #: engines/ultima/ultima4/metaengine.cpp:82
 msgid "Speed up"
@@ -15024,7 +15074,7 @@ msgstr "Нормальная скорость"
 
 #: engines/ultima/ultima4/metaengine.cpp:85
 msgid "Combat speed up"
-msgstr ""
+msgstr "Увеличить скорость боя"
 
 #: engines/ultima/ultima4/metaengine.cpp:86
 msgid "Combat speed down"
@@ -15032,7 +15082,7 @@ msgstr "Замедлить скорость боя"
 
 #: engines/ultima/ultima4/metaengine.cpp:87
 msgid "Combat speed normal"
-msgstr ""
+msgstr "Скорость боя норма"
 
 #: engines/ultima/ultima4/metaengine.cpp:93
 msgid "Party - None"
@@ -15072,7 +15122,7 @@ msgstr "Отряд - Герой №8"
 
 #: engines/ultima/ultima4/metaengine.cpp:107
 msgid "Destroy all creatures"
-msgstr ""
+msgstr "Уничтожить все существа"
 
 #: engines/ultima/ultima4/metaengine.cpp:108
 msgid "Toggle collision handling"
@@ -15084,7 +15134,7 @@ msgstr "Уничтожить объект"
 
 #: engines/ultima/ultima4/metaengine.cpp:110
 msgid "Full equipment"
-msgstr ""
+msgstr "Полное обмундирование"
 
 #: engines/ultima/ultima4/metaengine.cpp:111
 msgid "Flee combat"
@@ -15092,15 +15142,15 @@ msgstr "Сбежать с поля боя"
 
 #: engines/ultima/ultima4/metaengine.cpp:113
 msgid "Help - Teleport to Lord British"
-msgstr ""
+msgstr "Помощь - Телепортироваться к лорду Бритишу"
 
 #: engines/ultima/ultima4/metaengine.cpp:114
 msgid "Give items"
-msgstr ""
+msgstr "Дать предметы"
 
 #: engines/ultima/ultima4/metaengine.cpp:115
 msgid "List karma"
-msgstr ""
+msgstr "Список кармы"
 
 #: engines/ultima/ultima4/metaengine.cpp:116
 msgid "Leave location"
@@ -15108,11 +15158,11 @@ msgstr "Уйти из локации"
 
 #: engines/ultima/ultima4/metaengine.cpp:117
 msgid "Give mixtures"
-msgstr ""
+msgstr "Дать микстуры"
 
 #: engines/ultima/ultima4/metaengine.cpp:118
 msgid "Combat encounters"
-msgstr ""
+msgstr "Боестолкновения"
 
 #: engines/ultima/ultima4/metaengine.cpp:119
 msgid "Toggle overhead view"
@@ -15124,11 +15174,11 @@ msgstr "Отряд полон"
 
 #: engines/ultima/ultima4/metaengine.cpp:121
 msgid "Give reagents"
-msgstr ""
+msgstr "Дать реагенты"
 
 #: engines/ultima/ultima4/metaengine.cpp:122
 msgid "Full stats"
-msgstr ""
+msgstr "Полные статы"
 
 #: engines/ultima/ultima4/metaengine.cpp:123
 msgid "Create transport"
@@ -15144,7 +15194,7 @@ msgstr "На уровень ниже"
 
 #: engines/ultima/ultima4/metaengine.cpp:126
 msgid "Grant virtue"
-msgstr ""
+msgstr "Даровать добродетель"
 
 #: engines/ultima/ultima4/metaengine.cpp:127
 msgid "Change wind"
@@ -15182,23 +15232,23 @@ msgstr "Идти на юг"
 
 #: engines/ultima/nuvie/metaengine.cpp:63
 msgid "Walk north-east"
-msgstr ""
+msgstr "Идти на северо-восток"
 
 #: engines/ultima/nuvie/metaengine.cpp:64
 msgid "Walk south-east"
-msgstr ""
+msgstr "Идти на юго-восток"
 
 #: engines/ultima/nuvie/metaengine.cpp:65
 msgid "Walk north-west"
-msgstr ""
+msgstr "Идти на северо-запад"
 
 #: engines/ultima/nuvie/metaengine.cpp:66
 msgid "Walk south-west"
-msgstr ""
+msgstr "Идти на юго-запад"
 
 #: engines/ultima/nuvie/metaengine.cpp:75
 msgid "Multi-use"
-msgstr ""
+msgstr "Многоцелевое использование"
 
 #. I18N: command bar is the bar of commands at the bottom of the screen
 #: engines/ultima/nuvie/metaengine.cpp:77
@@ -15229,7 +15279,7 @@ msgstr "Клавиша Домой"
 
 #: engines/ultima/nuvie/metaengine.cpp:85
 msgid "End key"
-msgstr ""
+msgstr "Клаиша End"
 
 #: engines/ultima/nuvie/metaengine.cpp:86
 msgid "Toggle between inventory and actor view"
@@ -15254,6 +15304,7 @@ msgstr "Загрузить последнее сохранение"
 #: engines/ultima/nuvie/metaengine.cpp:95
 msgid "Show game menu; Cancel action if in middle of action"
 msgstr ""
+"Показать игровое меню; Отменить действие, если вы находитесь в процессе игры"
 
 #: engines/ultima/nuvie/metaengine.cpp:97
 msgid "Toggle cursor"
@@ -15278,7 +15329,7 @@ msgstr "Переключить спец-эффекты"
 #. I18N: command bar is the bar of commands at the bottom of the screen
 #: engines/ultima/nuvie/metaengine.cpp:104
 msgid "Toggle original style command bar"
-msgstr ""
+msgstr "Переключить панель команд в исходном стиле"
 
 #: engines/ultima/nuvie/metaengine.cpp:105
 msgid "Do action"
@@ -15315,51 +15366,51 @@ msgstr "Закрыть меню-куклу"
 
 #: engines/ultima/nuvie/metaengine.cpp:115
 msgid "Enter ALT code (hold)"
-msgstr ""
+msgstr "Ввести код ALT (удеживайте)"
 
 #: engines/ultima/nuvie/metaengine.cpp:116
 msgid "ALT code 0"
-msgstr ""
+msgstr "ALT код 0"
 
 #: engines/ultima/nuvie/metaengine.cpp:117
 msgid "ALT code 1"
-msgstr ""
+msgstr "ALT код 1"
 
 #: engines/ultima/nuvie/metaengine.cpp:118
 msgid "ALT code 2"
-msgstr ""
+msgstr "ALT код 2"
 
 #: engines/ultima/nuvie/metaengine.cpp:119
 msgid "ALT code 3"
-msgstr ""
+msgstr "ALT код 3"
 
 #: engines/ultima/nuvie/metaengine.cpp:120
 msgid "ALT code 4"
-msgstr ""
+msgstr "ALT код 4"
 
 #: engines/ultima/nuvie/metaengine.cpp:121
 msgid "ALT code 5"
-msgstr ""
+msgstr "ALT код 5"
 
 #: engines/ultima/nuvie/metaengine.cpp:122
 msgid "ALT code 6"
-msgstr ""
+msgstr "ALT код 6"
 
 #: engines/ultima/nuvie/metaengine.cpp:123
 msgid "ALT code 7"
-msgstr ""
+msgstr "ALT код 7"
 
 #: engines/ultima/nuvie/metaengine.cpp:124
 msgid "ALT code 8"
-msgstr ""
+msgstr "ALT код 8"
 
 #: engines/ultima/nuvie/metaengine.cpp:125
 msgid "ALT code 9"
-msgstr ""
+msgstr "ALT код 9"
 
 #: engines/ultima/nuvie/metaengine.cpp:129
 msgid "Open the asset viewer"
-msgstr ""
+msgstr "Открыть просмотрщик ресурсов"
 
 #. I18N: Eggs are in-game hatchable objects that are normally invisible
 #: engines/ultima/nuvie/metaengine.cpp:131
@@ -15409,7 +15460,7 @@ msgstr "Переключить читы"
 
 #: engines/ultima/nuvie/metaengine.cpp:146
 msgid "Solo mode as Avatar"
-msgstr ""
+msgstr "Соло-режим как Аватар"
 
 #: engines/ultima/nuvie/metaengine.cpp:147
 msgid "Solo mode as party member 2"
@@ -15445,7 +15496,7 @@ msgstr "Соло как член отряда №9"
 
 #: engines/ultima/nuvie/metaengine.cpp:155
 msgid "Show stats for Avatar"
-msgstr ""
+msgstr "Показать статы Аватара"
 
 #: engines/ultima/nuvie/metaengine.cpp:156
 msgid "Show stats for party member 2"
@@ -15518,7 +15569,7 @@ msgstr "Показать инвентарь члена отряда №9"
 #. I18N: gump is Graphical User Menu Pop-up
 #: engines/ultima/nuvie/metaengine.cpp:174
 msgid "Show doll gump for Avatar"
-msgstr ""
+msgstr "Показать меню-куклу Аватара"
 
 #. I18N: gump is Graphical User Menu Pop-up
 #: engines/ultima/nuvie/metaengine.cpp:176
@@ -15583,7 +15634,7 @@ msgstr "Перенести героя"
 
 #: engines/ultima/ultima8/metaengine.cpp:46
 msgid "Draw weapon / Combat"
-msgstr ""
+msgstr "Извлечь оружие / Бой"
 
 #: engines/ultima/ultima8/metaengine.cpp:51
 msgid "Move back"
@@ -15595,7 +15646,7 @@ msgstr "Подсветить элеиенты"
 
 #: engines/ultima/ultima8/metaengine.cpp:63
 msgid "Use bedroll"
-msgstr ""
+msgstr "Использовать спальный мешок"
 
 #: engines/ultima/ultima8/metaengine.cpp:64
 msgid "Open backpack"
@@ -15611,7 +15662,7 @@ msgstr "Открыть мини-карту"
 
 #: engines/ultima/ultima8/metaengine.cpp:67
 msgid "Use recall"
-msgstr ""
+msgstr "Использовать воспоминание"
 
 #: engines/ultima/ultima8/metaengine.cpp:68
 msgid "Open inventory & statistics"
@@ -15620,15 +15671,15 @@ msgstr "Открыть инвентарь и статистику"
 #. I18N: gump is Graphical User Menu Pop-up
 #: engines/ultima/ultima8/metaengine.cpp:70
 msgid "Close all displays"
-msgstr ""
+msgstr "Закрыть все меню-куклы"
 
 #: engines/ultima/ultima8/metaengine.cpp:71
 msgid "Jump (fake both-button-click)"
-msgstr ""
+msgstr "Прыжок (имитация одновременного нажатия обеих кнопок)"
 
 #: engines/ultima/ultima8/metaengine.cpp:72
 msgid "Careful step"
-msgstr ""
+msgstr "Осторожный шаг"
 
 #: engines/ultima/ultima8/metaengine.cpp:78
 msgid "Cycle through weapon inventory"
@@ -15644,7 +15695,7 @@ msgstr "Использовать элемент инвентаря"
 
 #: engines/ultima/ultima8/metaengine.cpp:81
 msgid "Use medikit"
-msgstr ""
+msgstr "Использовать аптечку"
 
 #: engines/ultima/ultima8/metaengine.cpp:82
 msgid "Use energy cube"
@@ -15652,7 +15703,7 @@ msgstr "Использовать энергетический куб"
 
 #: engines/ultima/ultima8/metaengine.cpp:83
 msgid "Detonate bomb"
-msgstr ""
+msgstr "Взорвать бомбу"
 
 #: engines/ultima/ultima8/metaengine.cpp:85
 msgid "Drop weapon"
@@ -15668,7 +15719,7 @@ msgstr "Использовать выбор"
 
 #: engines/ultima/ultima8/metaengine.cpp:88
 msgid "Grab items"
-msgstr ""
+msgstr "Схватить предметы"
 
 #: engines/ultima/ultima8/metaengine.cpp:89
 msgid "Fire weapon"
@@ -15680,7 +15731,7 @@ msgstr "Центрировать камеру на Сайленсере"
 
 #: engines/ultima/ultima8/metaengine.cpp:91
 msgid "Jump / Roll / Crouch"
-msgstr ""
+msgstr "Прыжок / Перекат / Приседание"
 
 #: engines/ultima/ultima8/metaengine.cpp:92
 msgid "Short jump"
@@ -15704,7 +15755,7 @@ msgstr "Переключить приседание"
 
 #: engines/ultima/ultima8/metaengine.cpp:100
 msgid "Side step / Advance / Retreat"
-msgstr ""
+msgstr "Шаг в сторону / Продвижение вперед / Отступление"
 
 #: engines/ultima/ultima8/metaengine.cpp:105
 msgid "Toggle clipping"
@@ -15712,7 +15763,7 @@ msgstr "Переключить проход через стены"
 
 #: engines/ultima/ultima8/metaengine.cpp:106
 msgid "Ascend"
-msgstr ""
+msgstr "Подняться"
 
 #: engines/ultima/ultima8/metaengine.cpp:114
 msgid "Show touching items"
@@ -15724,11 +15775,11 @@ msgstr "Показать вещи для редактора"
 
 #: engines/ultima/ultima8/metaengine.cpp:116
 msgid "Decrement map sort order"
-msgstr ""
+msgstr "Уменьшить порядок сортировки карты"
 
 #: engines/ultima/ultima8/metaengine.cpp:117
 msgid "Increment map sort order"
-msgstr ""
+msgstr "Увеличить порядок сортировки карты"
 
 #: engines/ultima/ultima8/metaengine.cpp:118
 msgid "Toggle frame by frame"
@@ -15736,11 +15787,11 @@ msgstr "Переключить кадр за кадром"
 
 #: engines/ultima/ultima8/metaengine.cpp:119
 msgid "Advance frame"
-msgstr ""
+msgstr "Следующий кадр"
 
 #: engines/ultima/ultima8/metaengine.cpp:120
 msgid "Toggle Avatar in stasis"
-msgstr ""
+msgstr "Переключить статы Аватара"
 
 #: engines/ultima/ultima8/metaengine.cpp:121
 msgid "Show shape viewer"
@@ -15924,11 +15975,11 @@ msgstr "Пропустить сцену"
 
 #: engines/voyeur/metaengine.cpp:211
 msgid "View evidence"
-msgstr ""
+msgstr "Просмотреть улики"
 
 #: engines/voyeur/metaengine.cpp:217
 msgid "Exit / Put away evidence"
-msgstr ""
+msgstr "Выйти / Отложить улики"
 
 #: engines/voyeur/metaengine.cpp:223
 msgid "Enter room"
@@ -15965,15 +16016,16 @@ msgstr "Использовать итальнянскую озвучку"
 
 #: engines/wintermute/metaengine.cpp:95
 msgid "Use Italian dubbing instead of the default English one"
-msgstr ""
+msgstr "Использовать итальянскую озвучку вместо стандартной английской"
 
 #: engines/wintermute/metaengine.cpp:106
 msgid "Run SD version (1280x800)"
-msgstr ""
+msgstr "Запустить SD-версию (1280х800)"
 
 #: engines/wintermute/metaengine.cpp:107
 msgid "Run the legacy SD version, which is better for small screens"
 msgstr ""
+"Запустить устаревшую SD-версию, которая лучше подходит для небольших экранов"
 
 #: engines/wintermute/metaengine.cpp:148
 msgid "FoxTail support is not compiled in"
@@ -16503,6 +16555,8 @@ msgid ""
 "Rearrange placement of menus & subtitles so as to make better use of modern "
 "wide aspect ratio displays"
 msgstr ""
+"Изменить расположение меню и субтитров, чтобы лучше использовать возможности "
+"современных дисплеев с широким соотношением сторон"
 
 #: engines/zvision/metaengine.cpp:114
 msgid "Enable high quality panoramas"
@@ -16557,6 +16611,10 @@ msgid ""
 "solved.  These puzzles may alternatively be solved using subtitles, if "
 "supported. Continue launching game?"
 msgstr ""
+"Воспроизведение MIDI недоступно или настроено неправильно. Zork Nemesis "
+"содержит несколько музыкальных головоломок, для решения которых требуется "
+"MIDI-аудио. Эти головоломки также можно решить с помощью субтитров, если они "
+"поддерживаются. Продолжить запуск игры?"
 
 #~ msgid "Move Forward"
 #~ msgstr "Идти вперёд"

@@ -259,7 +259,7 @@ Common::Error WaynesWorldEngine::run() {
 	changeMusic();
 	_isSaveAllowed = true;
 
-	while (!shouldQuit()) {
+	while (!shouldQuit() && !(_logic->_r8_flags & 0x20)) {
 		_mouseClickButtons = 0;
 		// _keyInput = 0;
 		updateEvents();
@@ -277,6 +277,10 @@ Common::Error WaynesWorldEngine::run() {
 		g_system->updateScreen();
 	}
 
+	if (_logic->_r8_flags & 0x20) {
+		_logic->showEnding();	
+	}
+	
 	unloadStaticRoomObjects();
 	unloadMainActorSprites();
 
@@ -362,6 +366,7 @@ void WaynesWorldEngine::updateEvents() {
 			//_mouseClickButtons &= ~kRightButtonDown;
   			break;
 		case Common::EVENT_QUIT:
+			_escPressed = true;
 			quitGame();
 			break;
 		default:
@@ -709,6 +714,10 @@ Common::String WaynesWorldEngine::loadString(const char *filename, int index, in
 		if (textBuffer[i] == 0x2b)
 			break;
 	}
+
+	// Safeguard in case the string takes 60 characters, overwrite the last character instead of writing out of boundaries
+	if (i >= kMaxStringLen)
+		i = kMaxStringLen - 1;
 	textBuffer[i] = 0;
 	return Common::String(textBuffer);
 }
@@ -1255,6 +1264,13 @@ void WaynesWorldEngine::toggleActor() {
 
 void WaynesWorldEngine::openRoomLibrary(int roomNum) {
     _roomName = Common::String::format("r%02d", roomNum);
+	delete _roomGxl;
+
+	_roomGxl = new GxlArchive(_roomName);
+}
+
+void WaynesWorldEngine::openAlternateRoomLibrary(const char *name) {
+	_roomName = Common::String(name);
 	delete _roomGxl;
 
 	_roomGxl = new GxlArchive(_roomName);
