@@ -587,7 +587,7 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 		_pitch = -85;
 	} else {
 		// If escaped, play a different sound
-		if (getGameBit(31))
+		if (hasEscaped())
 			playSound(13, true, _soundFxHandle);
 		else
 			playSound(_soundIndexAreaChange, true, _soundFxHandle);
@@ -598,6 +598,8 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 	// Ignore sky/ground fields
 	_gfx->_keyColor = 0;
 	_gfx->clearColorPairArray();
+	if (isCPC())
+		_gfx->fillColorPairArray();
 
 	swapPalette(areaID);
 
@@ -637,14 +639,10 @@ void CastleEngine::gotoArea(uint16 areaID, int entranceID) {
 	if (isSpectrum())
 		_gfx->_paperColor = 0;
 
-	// Unclear why this is needed
 	if (isCPC()) {
-		for (int i = 0; i < 128; i++) {
-			_gfx->_stipples[2][i] = _gfx->_stipples[11][i];
-		}
-		ColorMap *cm = _gfx->_colorMap;
-		(*cm)[2] = (*cm)[11];
+		_currentArea->_skyColor = _currentArea->_usualBackgroundColor;
 	}
+
 	resetInput();
 
 	if (entranceID > 0) {
@@ -728,7 +726,7 @@ bool CastleEngine::checkIfGameEnded() {
 				insertTemporaryMessage(_fallenMessage, _countdown - 4);
 			_gameStateControl = kFreescapeGameStateEnd;
 		}
-		if ((isSpectrum() && getGameBit(31)) || (isDOS() && _currentArea->getAreaID() == 74)) { // Escaped!
+		if (hasEscaped()) {
 			_gameStateControl = kFreescapeGameStateEnd;
 			return true;
 		}
@@ -736,12 +734,24 @@ bool CastleEngine::checkIfGameEnded() {
 	return FreescapeEngine::checkIfGameEnded();
 }
 
+bool CastleEngine::triggerWinCondition() {
+	if (isDOS() || isAmiga() || isAtariST()) {
+		if (!_areaMap.contains(74))
+			return false;
+		gotoArea(74, 0);
+	} else {
+		_gameStateVars[31] = 10;
+		gotoArea(16, 136);
+	}
+	return true;
+}
+
 void CastleEngine::endGame() {
 	_shootingFrames = 0;
 	_delayedShootObject = nullptr;
 	_endGamePlayerEndArea = true;
 
-	if ((isSpectrum() && getGameBit(31)) || (isDOS() && _currentArea->getAreaID() == 74)) { // Escaped!
+	if (hasEscaped()) {
 		insertTemporaryMessage(_messagesList[5], INT_MIN);
 
 		if (isDOS()) {
@@ -754,6 +764,13 @@ void CastleEngine::endGame() {
 
 	_gameStateControl = kFreescapeGameStateRestart;
 	_endGameKeyPressed = false;
+}
+
+bool CastleEngine::hasEscaped() {
+	if (isDOS())
+		return _currentArea && _currentArea->getAreaID() == 74;
+
+	return getGameBit(31);
 }
 
 void CastleEngine::pressedKey(const int keycode) {
@@ -995,7 +1012,36 @@ void CastleEngine::drawInfoMenu() {
 		Common::Array<Common::String> lines;
 		lines.push_back(centerAndPadString("********************", 21));
 
-		if (_language == Common::EN_ANY) {
+		if (isCPC() && _messagesList.size() > 74) {
+			Common::String commandLine = _messagesList[68];
+			Common::String keysLabel = _messagesList[69];
+			Common::String spiritsLabel = _messagesList[70];
+			Common::String strengthLabel = _messagesList[71];
+			Common::String keysText = _messagesList[72];
+			Common::String spiritsText = _messagesList[73];
+			Common::String scoreText = _messagesList[74];
+			Common::String strengthText = _messagesList[62 + shield / 6];
+
+			commandLine.trim();
+			keysLabel.trim();
+			spiritsLabel.trim();
+			strengthLabel.trim();
+			keysText.trim();
+			spiritsText.trim();
+			scoreText.trim();
+			strengthText.trim();
+
+			Common::replace(keysText, "XX", Common::String::format("%2d", _keysCollected.size()));
+			Common::replace(spiritsText, "XX", Common::String::format("%2d", spiritsDestroyed));
+			Common::replace(scoreText, "XXXXXXX", Common::String::format("%07d", score));
+
+			lines.push_back(centerAndPadString(commandLine, 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString(Common::String::format("%s %s", keysLabel.c_str(), keysText.c_str()), 21));
+			lines.push_back(centerAndPadString(Common::String::format("%s %s", spiritsLabel.c_str(), spiritsText.c_str()), 21));
+			lines.push_back(centerAndPadString(Common::String::format("%s %s", strengthLabel.c_str(), strengthText.c_str()), 21));
+			lines.push_back(centerAndPadString(scoreText, 21));
+		} else if (_language == Common::EN_ANY) {
 			lines.push_back(centerAndPadString("s-save l-load q-quit", 21));
 			lines.push_back("");
 			lines.push_back(centerAndPadString(Common::String::format("keys   %d collected", _keysCollected.size()), 21));
@@ -1010,7 +1056,12 @@ void CastleEngine::drawInfoMenu() {
 			lines.push_back(centerAndPadString(Common::String::format("fuerza  %s", _messagesList[62 + shield / 6].c_str()), 21));
 			lines.push_back(centerAndPadString(Common::String::format("puntos   %07d", score), 21));
 		} else {
-			error("Language not supported");
+			lines.push_back(centerAndPadString("s-save l-load q-quit", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString(Common::String::format("keys   %d collected", _keysCollected.size()), 21));
+			lines.push_back(centerAndPadString(Common::String::format("spirits  %d destroyed", spiritsDestroyed), 21));
+			lines.push_back(centerAndPadString(Common::String::format("strength  %s", _messagesList[62 + shield / 6].c_str()), 21));
+			lines.push_back(centerAndPadString(Common::String::format("score   %07d", score), 21));
 		}
 
 		lines.push_back("");
@@ -1242,7 +1293,7 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 		else if (_language == Common::ES_ESP)
 			scoreString = "PUNTOS XXXXXXX";
 		else
-			error("Language not supported");
+			scoreString = "SCORE XXXXXXX";
 	}
 
 	Common::replace(scoreString, "XXXXXXX", Common::String::format("%07d", score));
@@ -1257,7 +1308,7 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 		else if (_language == Common::ES_ESP)
 			spiritsDestroyedString = "X DESTRUIDOS";
 		else
-			error("Language not supported");
+			spiritsDestroyedString = "X DESTROYED";
 	}
 
 	Common::replace(spiritsDestroyedString, "X", Common::String::format("%d", spiritsDestroyed));
@@ -1270,7 +1321,7 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 		playSound(9, false, _soundFxHandle);
 	}
 
-	if (isSpectrum() && getGameBit(31)) {
+	if (!isDOS() && hasEscaped()) {
 		insertTemporaryMessage(_messagesList[5], _countdown - 1);
 	}
 
@@ -1279,7 +1330,7 @@ void CastleEngine::drawFullscreenGameOverAndWait() {
 			insertTemporaryMessage(scoreString, _countdown - 2);
 			insertTemporaryMessage(spiritsDestroyedString, _countdown - 4);
 			insertTemporaryMessage(keysCollectedString, _countdown - 6);
-			if (isSpectrum() && getGameBit(31)) {
+			if (!isDOS() && hasEscaped()) {
 				insertTemporaryMessage(_messagesList[5], _countdown - 8);
 			}
 		}
@@ -1463,7 +1514,13 @@ void CastleEngine::loadRiddles(Common::SeekableReadStream *file, int offset, int
 			x = file->readByte();
 			y = file->readByte();
 			int size = file->readByte();
+			const uint32 recordOffset = file->pos() - 3;
 			debugC(1, kFreescapeDebugParser, "size: %d (max %d?)", size, maxLineSize);
+
+			// Castle CPC French has one malformed riddle record in CM.BIN where the
+			// stored size for "NOUS PARVIENT" is 11 instead of 13.
+			if (isCPC() && _language == Common::FR_FRA && recordOffset == 0x86d && size == 11)
+				size = 13;
 
 			Common::String message = "";
 			if (size == 255) {
@@ -1952,6 +2009,39 @@ void CastleEngine::selectCharacterScreen() {
 			lines.push_back(centerAndPadString("2. Princesa", 21));
 			lines.push_back("");
 			lines.push_back(centerAndPadString("*******************", 21));
+		} else if (isCPC() && _language == Common::FR_FRA) {
+			// Original Castle Master CPC multilingual strings from CM.BIN @ 0x143.
+			lines.push_back(centerAndPadString("*******************", 21));
+			lines.push_back(centerAndPadString("SELECTIONNEZ LE", 21));
+			lines.push_back(centerAndPadString("PERSONNAGE DESIRE ET", 21));
+			lines.push_back(centerAndPadString("APPUYEZ SUR RETURN", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("1. PRINCE", 21));
+			lines.push_back(centerAndPadString("2. PRINCESSE", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("*******************", 21));
+		} else if (isCPC() && _language == Common::DE_DEU) {
+			// Original Castle Master CPC multilingual strings from CM.BIN @ 0x1ac.
+			lines.push_back(centerAndPadString("*******************", 21));
+			lines.push_back(centerAndPadString("GEWUNSCHTE FIGUR", 21));
+			lines.push_back(centerAndPadString("WAHLEN UND", 21));
+			lines.push_back(centerAndPadString("RETURN DRUCKEN", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("1. PRINZ", 21));
+			lines.push_back(centerAndPadString("2. PRINZESSIN", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("*******************", 21));
+		} else if (isCPC()) {
+			// Original Castle Master CPC English strings from CM.BIN @ 0xda.
+			lines.push_back(centerAndPadString("*******************", 21));
+			lines.push_back(centerAndPadString("SELECT THE CHARACTER", 21));
+			lines.push_back(centerAndPadString("YOU WISH TO PLAY", 21));
+			lines.push_back(centerAndPadString("AND PRESS RETURN", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("1. PRINCE", 21));
+			lines.push_back(centerAndPadString("2. PRINCESS", 21));
+			lines.push_back("");
+			lines.push_back(centerAndPadString("*******************", 21));
 		} else {
 			lines.push_back(centerAndPadString("*******************", 21));
 			lines.push_back(centerAndPadString("Select the character", 21));
@@ -2126,7 +2216,7 @@ void CastleEngine::drawLiftingGate(Graphics::Surface *surface) {
 }
 
 void CastleEngine::drawDroppingGate(Graphics::Surface *surface) {
-	if (isSpectrum() && getGameBit(31))
+	if (!isDOS() && hasEscaped())
 		return; // No gate dropping when the player escaped
 
 	if (_droppingGateStartTicks <= 0)

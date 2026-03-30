@@ -30,6 +30,7 @@
 #include "common/translation.h"
 
 #include "freescape/freescape.h"
+#include "freescape/games/eclipse/c64.music.h"
 #include "freescape/games/eclipse/eclipse.h"
 #include "freescape/language/8bitDetokeniser.h"
 
@@ -40,6 +41,8 @@ Audio::AudioStream *makeEclipseAtariMusicStream(const byte *data, uint32 dataSiz
                                                   int songNum = 1, int rate = 44100);
 
 EclipseEngine::EclipseEngine(OSystem *syst, const ADGameDescription *gd) : FreescapeEngine(syst, gd) {
+	_playerC64Music = nullptr;
+
 	// These sounds can be overriden by the class of each platform
 	_soundIndexStartFalling = -1;
 	_soundIndexEndFalling = -1;
@@ -99,6 +102,10 @@ EclipseEngine::EclipseEngine(OSystem *syst, const ADGameDescription *gd) : Frees
 	_flashlightOn = false;
 }
 
+EclipseEngine::~EclipseEngine() {
+	delete _playerC64Music;
+}
+
 void EclipseEngine::initGameState() {
 	FreescapeEngine::initGameState();
 
@@ -116,8 +123,10 @@ void EclipseEngine::initGameState() {
 	_resting = false;
 	_flashlightOn = false;
 
-	// Start playing music, if any, in any supported format
-	playMusic("Total Eclipse Theme");
+	if (isC64() && _playerC64Music)
+		_playerC64Music->startMusic();
+	else
+		playMusic("Total Eclipse Theme");
 }
 
 void EclipseEngine::loadAssets() {
@@ -202,6 +211,15 @@ bool EclipseEngine::checkIfGameEnded() {
 		FreescapeEngine::checkIfGameEnded();
 	}
 	return false;
+}
+
+bool EclipseEngine::triggerWinCondition() {
+	setGameBit(16);
+	_endGameDelayTicks = 0;
+	_endGameKeyPressed = false;
+	_endGamePlayerEndArea = false;
+	_gameStateControl = kFreescapeGameStateEnd;
+	return true;
 }
 
 void EclipseEngine::endGame() {
@@ -354,7 +372,6 @@ void EclipseEngine::gotoArea(uint16 areaID, int entranceID) {
 
 	_gfx->_keyColor = 0;
 	swapPalette(areaID);
-	_currentArea->_usualBackgroundColor = isCPC() ? 1 : 0;
 	if (isAmiga() || isAtariST())
 		_currentArea->_skyColor = 15;
 
@@ -815,7 +832,7 @@ void EclipseEngine::drawHeartIndicator(Graphics::Surface *surface, int x, int y)
 	int beatStart = MAX(beatCycle - 5, 0);
 	int frame = _lastHeartIndicatorFrame;
 
-	if (_avoidRenderingFrames > 0 || _hasFallen) {
+	if (shield <= 5 || _avoidRenderingFrames > 0 || _hasFallen) {
 		frame = 1;
 		_lastHeartIndicatorFrame = frame;
 	} else if (!_inWaitLoop) {
